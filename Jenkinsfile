@@ -5,7 +5,7 @@
 // Unity 2020.3 notes:
 // - Linux64 can build with IL2CPP on the Linux agent if the linux-il2cpp module is
 //   installed. Win64 IL2CPP only builds on Windows, so the editor script uses Mono there.
-// - Agent image modules (UNITY_INSTALLS): 2020.3.49f1:18249dd5551b:windows-mono,webgl,linux-il2cpp
+// - Agent image modules (UNITY_INSTALLS): 2020.3.49f1:18249dd5551b:windows-mono,linux-il2cpp
 def buildDir(String target, String buildType) {
   def projectPrefix = (env.PROJECT_DIR == '.') ? '' : "${env.PROJECT_DIR}/"
   return "${projectPrefix}Builds/${target}/${buildType}"
@@ -35,9 +35,11 @@ pipeline {
       matrix {
         axes {
           axis {
-            // Unity -buildTarget names. Remove the platforms this project doesn't ship.
+            // Unity -buildTarget names.
+            // Remove the platforms this project doesn't ship.
+            // No WebGL: ML-Agents training doesn't work in a WebGL player.
             name 'TARGET'
-            values 'Linux64', 'Win64', 'WebGL'
+            values 'Linux64', 'Win64'
           }
           axis {
             // Add 'Development' to also build development players
